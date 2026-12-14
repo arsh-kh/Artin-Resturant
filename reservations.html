@@ -4,10 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Reservations — Artin Kurdish Kitchen</title>
-    <meta
-      name="description"
-      content="Reserve a table at Artin Kurdish Kitchen for lunch, dinner, or family dolma gatherings."
-    />
+    <meta name="description" content="Reserve a table at Artin Kurdish Kitchen for lunch, dinner, or family dolma gatherings." />
     <link rel="icon" type="image/svg+xml" href="src/assets/favicon.svg" />
     <link rel="stylesheet" href="src/style.css" />
   </head>
@@ -17,36 +14,15 @@
     <header class="site-header">
       <div class="container header-inner">
         <a href="index.html" class="brand">Artin</a>
-
         <nav id="primary-nav" class="site-nav" aria-label="Main navigation">
-          <a href="home.html">Home</a>
+          <a href="index.html">Home</a>
           <a href="menu.html">Menu</a>
           <a href="about.html">About</a>
           <a href="contact.html">Contact</a>
-          <a href="reservations.html" class="btn btn-primary nav-cta" aria-current="page">
-            Book a Table
-          </a>
+          <a href="reservations.html" class="btn btn-primary nav-cta" aria-current="page">Book a Table</a>
         </nav>
-
-        <button
-          type="button"
-          id="theme-toggle"
-          class="theme-toggle"
-          aria-label="Switch to dark theme"
-        >
-          Dark
-        </button>
-
-        <button
-          type="button"
-          class="menu-toggle"
-          aria-expanded="false"
-          aria-controls="primary-nav"
-          aria-label="Open navigation menu"
-        >
-          <span></span>
-          <span></span>
-          <span></span>
+        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation menu">
+          <span></span><span></span><span></span>
         </button>
       </div>
     </header>
@@ -57,9 +33,7 @@
         <div class="container">
           <p class="eyebrow">Table Bookings</p>
           <h1>Reserve a Table</h1>
-          <p class="lead">
-            Book lunch or dinner up to 30 days ahead. For family Dolma trays or parties larger than 8 guests, please call us at 0770 645 5868.
-          </p>
+          <p class="lead">Book lunch or dinner up to 30 days ahead. For family Dolma trays or parties larger than 8 guests, please call us at 0770 645 5868.</p>
         </div>
       </section>
 
@@ -68,47 +42,16 @@
         <div class="container form-layout">
           <div class="card card-body">
             <h2>Booking Details</h2>
-
             <form id="reservation-form" class="stack site-form" novalidate>
               <div class="grid-2">
-                <label>
-                  Full Name
-                  <input
-                    type="text"
-                    name="name"
-                    placeholder="e.g. Sara Karim"
-                    autocomplete="name"
-                    required
-                  />
-                </label>
-
-                <label>
-                  Email Address
-                  <input
-                    type="email"
-                    name="email"
-                    placeholder="sara@example.com"
-                    autocomplete="email"
-                    required
-                  />
-                </label>
+                <label for="res-name">Full Name<input type="text" id="res-name" name="name" placeholder="e.g. Sara Karim" autocomplete="name" required /></label>
+                <label for="res-email">Email Address<input type="email" id="res-email" name="email" placeholder="sara@example.com" autocomplete="email" required /></label>
               </div>
-
               <div class="grid-2">
-                <label>
-                  Phone Number
-                  <input
-                    type="tel"
-                    name="phone"
-                    placeholder="0770 123 4567"
-                    autocomplete="tel"
-                    required
-                  />
-                </label>
-
-                <label>
+                <label for="res-phone">Phone Number<input type="tel" id="res-phone" name="phone" placeholder="0770 123 4567" autocomplete="tel" required /></label>
+                <label for="res-guests">
                   Number of Guests
-                  <select name="guests" required>
+                  <select id="res-guests" name="guests" required>
                     <option value="1">1 Guest</option>
                     <option value="2" selected>2 Guests</option>
                     <option value="3">3 Guests</option>
@@ -120,16 +63,11 @@
                   </select>
                 </label>
               </div>
-
               <div class="grid-2">
-                <label>
-                  Date
-                  <input type="date" id="res-date" name="date" required />
-                </label>
-
-                <label>
+                <label for="res-date">Date<input type="date" id="res-date" name="date" required /></label>
+                <label for="res-time">
                   Time
-                  <select name="time" required>
+                  <select id="res-time" name="time" required>
                     <option value="">Select a seating time</option>
                     <option value="12:30">12:30 · Lunch</option>
                     <option value="13:30">13:30 · Lunch</option>
@@ -140,27 +78,19 @@
                   </select>
                 </label>
               </div>
-
-              <label>
+              <label for="res-seating">
                 Seating Preference
-                <select name="seating">
+                <select id="res-seating" name="seating">
                   <option value="Main Dining Room">Main Dining Room</option>
                   <option value="Tea &amp; Window Counter">Tea &amp; Window Counter</option>
                   <option value="Courtyard Patio">Courtyard Patio</option>
                 </select>
               </label>
-
-              <label>
+              <label for="res-notes">
                 Dietary Notes or Shared Dish Request (Optional)
-                <textarea
-                  name="notes"
-                  rows="3"
-                  placeholder="Allergies, family Dolma pot, high chair, or celebration note..."
-                ></textarea>
+                <textarea id="res-notes" name="notes" rows="3" placeholder="Allergies, family Dolma pot, high chair, or celebration note..."></textarea>
               </label>
-
               <div id="res-feedback" class="form-feedback" role="status" aria-live="polite"></div>
-
               <button type="submit" class="btn btn-primary">Confirm Reservation</button>
             </form>
           </div>
@@ -174,12 +104,9 @@
                 <li>Complimentary Kurdish cardamom tea is served after dinner.</li>
               </ul>
             </div>
-
             <div class="card card-body">
               <h3>Your Saved Reservations</h3>
-              <div id="saved-bookings">
-                <p class="muted">No reservations saved on this browser yet.</p>
-              </div>
+              <div id="saved-bookings"><p class="muted">No reservations saved on this browser yet.</p></div>
             </div>
           </aside>
         </div>
@@ -193,21 +120,14 @@
           <a href="index.html" class="brand">Artin</a>
           <p>Traditional Kurdish kitchen, tandoor hearth, and neighborhood dining room.</p>
         </div>
-
         <div>
           <h3>Visit</h3>
-          <p>
-            Diwan Mall, Kalar, Sulaymaniyah<br />
-            Sat – Thu · 12:00 – 22:30<br />
-            0770 645 5868
-          </p>
+          <p>Diwan Mall, Kalar, Sulaymaniyah<br />Sat – Thu · 12:00 – 22:30<br />0770 645 5868</p>
         </div>
-
         <div>
           <h3>Pages</h3>
           <div class="footer-links">
-            <a href="index.html">Welcome</a>
-            <a href="home.html">Home</a>
+            <a href="index.html">Home</a>
             <a href="menu.html">Kurdish Menu</a>
             <a href="about.html">Our Story</a>
             <a href="reservations.html">Reservations</a>
@@ -215,14 +135,12 @@
           </div>
         </div>
       </div>
-
       <div class="container footer-bottom">
         <p>&copy; 2026 Artin Kurdish Kitchen. All rights reserved.</p>
         <p>Closed Fridays</p>
       </div>
     </footer>
 
-    <script src="src/validation.js" defer></script>
     <script src="src/script.js" defer></script>
   </body>
 </html>
