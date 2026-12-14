@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reservations — Artin Kurdish Kitchen</title>
+    <meta name="description" content="Reserve a table at Artin Kurdish Kitchen for lunch, dinner, or family dolma gatherings." />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand">Artin</a>
+        <nav id="primary-nav" class="site-nav" aria-label="Main navigation">
+          <a href="home.html">Home</a>
+          <a href="menu.html">Menu</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="reservations.html" class="btn btn-primary nav-cta" aria-current="page">Book a Table</a>
+        </nav>
+        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation menu"><span></span><span></span><span></span></button>
+      </div>
+    </header>
+
+    <main>
+      <section class="dark page-hero fade-up">
+        <div class="container">
+          <p class="eyebrow">Table Bookings</p>
+          <h1>Reserve a Table</h1>
+          <p class="lead">Book lunch or dinner up to 30 days ahead. For family Dolma trays or parties larger than 8 guests, please call us at 0770 645 5868.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container form-layout">
+          <div class="card card-body">
+            <h2>Booking Details</h2>
+            <form id="reservation-form" class="stack site-form" novalidate>
+              <div class="grid-2">
+                <label>Full Name <input type="text" name="name" placeholder="e.g. Sara Karim" autocomplete="name" required /></label>
+                <label>Email Address <input type="email" name="email" placeholder="sara@example.com" autocomplete="email" required /></label>
+              </div>
+              <div class="grid-2">
+                <label>Phone Number <input type="tel" name="phone" placeholder="0770 123 4567" autocomplete="tel" required /></label>
+                <label>Number of Guests
+                  <select name="guests" required>
+                    <option value="1">1 Guest</option><option value="2" selected>2 Guests</option><option value="3">3 Guests</option><option value="4">4 Guests</option>
+                    <option value="5">5 Guests</option><option value="6">6 Guests</option><option value="7">7 Guests</option><option value="8">8 Guests</option>
+                  </select>
+                </label>
+              </div>
+              <div class="grid-2">
+                <label>Date <input type="date" id="res-date" name="date" required /></label>
+                <label>Time
+                  <select name="time" required>
+                    <option value="">Select a seating time</option>
+                    <option value="12:30">12:30 · Lunch</option><option value="13:30">13:30 · Lunch</option>
+                    <option value="18:00">18:00 · Early Dinner</option><option value="19:00">19:00 · Dinner</option>
+                    <option value="20:00">20:00 · Dinner</option><option value="21:00">21:00 · Late Dinner</option>
+                  </select>
+                </label>
+              </div>
+              <label>Seating Preference
+                <select name="seating">
+                  <option value="Main Dining Room">Main Dining Room</option>
+                  <option value="Tea &amp; Window Counter">Tea &amp; Window Counter</option>
+                  <option value="Courtyard Patio">Courtyard Patio</option>
+                </select>
+              </label>
+              <label>Dietary Notes or Shared Dish Request (Optional)
+                <textarea name="notes" rows="3" placeholder="Allergies, family Dolma pot, high chair, or celebration note..."></textarea>
+              </label>
+              <div id="res-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+              <button type="submit" class="btn btn-primary">Confirm Reservation</button>
+            </form>
+          </div>
+
+          <aside class="stack">
+            <div class="card card-body">
+              <h3>Dining Notes</h3>
+              <ul>
+                <li>Tables are held for 15 minutes past reservation time.</li>
+                <li>All dishes are 100% halal; vegetarian Dolma is available daily.</li>
+                <li>Complimentary Kurdish cardamom tea is served after dinner.</li>
+              </ul>
+            </div>
+            <div class="card card-body">
+              <h3>Your Saved Reservations</h3>
+              <div id="saved-bookings"><p class="muted">No reservations saved on this browser yet.</p></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div><a href="index.html" class="brand">Artin</a><p>Traditional Kurdish kitchen, tandoor hearth, and neighborhood dining room.</p></div>
+        <div><h3>Visit</h3><p>Diwan Mall, Kalar, Sulaymaniyah<br />Sat – Thu · 12:00 – 22:30<br />0770 645 5868</p></div>
+        <div><h3>Pages</h3><div class="footer-links"><a href="index.html">Welcome</a><a href="home.html">Home</a><a href="menu.html">Kurdish Menu</a><a href="about.html">Our Story</a><a href="reservations.html">Reservations</a><a href="contact.html">Contact</a></div></div>
+      </div>
+      <div class="container footer-bottom"><p>&copy; 2026 Artin Kurdish Kitchen. All rights reserved.</p><p>Closed Fridays</p></div>
+    </footer>
+    <script type="module" src="/src/script.js"></script>
+  </body>
+</html>

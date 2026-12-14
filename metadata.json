@@ -1,0 +1,6 @@
+{
+  "name": "Sorella Kitchen",
+  "description": "Sorella is a neighborhood wood-fired Mediterranean restaurant featuring a seasonal menu, story, table reservations, and contact details.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
