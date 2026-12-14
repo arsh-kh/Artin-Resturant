@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { countMatchingDishes, validateContact, validateReservation } from './validation.js';
+import { calculateMealTotal, countMatchingDishes, matchesDish, validateContact, validateReservation } from './validation.js';
 
 test('validateReservation rejects missing fields and past dates', () => {
   const empty = validateReservation(
@@ -11,14 +11,7 @@ test('validateReservation rejects missing fields and past dates', () => {
   assert.ok(empty.errors.length >= 5);
 
   const pastDate = validateReservation(
-    {
-      name: 'Sara Karim',
-      email: 'sara@example.com',
-      phone: '5551234567',
-      date: '2026-12-10',
-      time: '19:00',
-      guests: '2',
-    },
+    { name: 'Sara Karim', email: 'sara@example.com', phone: '5551234567', date: '2026-12-10', time: '19:00', guests: '2' },
     '2026-12-14'
   );
   assert.equal(pastDate.valid, false);
@@ -27,14 +20,7 @@ test('validateReservation rejects missing fields and past dates', () => {
 
 test('validateReservation accepts valid booking details', () => {
   const ok = validateReservation(
-    {
-      name: 'Sara Karim',
-      email: 'sara@example.com',
-      phone: '(555) 234-8910',
-      date: '2026-12-20',
-      time: '19:00',
-      guests: '4',
-    },
+    { name: 'Sara Karim', email: 'sara@example.com', phone: '(555) 234-8910', date: '2026-12-20', time: '19:00', guests: '4' },
     '2026-12-14'
   );
   assert.equal(ok.valid, true);
@@ -49,13 +35,25 @@ test('validateContact requires valid email and message length', () => {
   const valid = validateContact({
     name: 'Ali',
     email: 'ali@example.com',
-    message: 'Do you have a table for ten guests next Friday evening?',
+    message: 'Do you have a table for ten guests next Saturday evening?',
   });
   assert.equal(valid.valid, true);
 });
 
-test('countMatchingDishes counts all or vegetarian dishes accurately', () => {
-  const sample = [{ vegetarian: true }, { vegetarian: false }, { vegetarian: true }];
+test('countMatchingDishes and matchesDish filter by vegetarian and search query', () => {
+  const sample = [
+    { vegetarian: true, text: 'Shorbey Nisk red lentil soup' },
+    { vegetarian: false, text: 'Kebab Kurdi charcoal lamb skewers' },
+    { vegetarian: true, text: 'Cayi Kurdi cardamom black tea' },
+  ];
   assert.equal(countMatchingDishes(sample, false), 3);
   assert.equal(countMatchingDishes(sample, true), 2);
+  assert.equal(countMatchingDishes(sample, false, 'lamb'), 1);
+  assert.equal(countMatchingDishes(sample, true, 'lamb'), 0);
+  assert.equal(matchesDish(sample[2], true, 'TEA'), true);
+});
+
+test('calculateMealTotal sums selected dish prices accurately', () => {
+  assert.deepEqual(calculateMealTotal([]), { count: 0, total: 0 });
+  assert.deepEqual(calculateMealTotal([8, 18, 22]), { count: 3, total: 48 });
 });

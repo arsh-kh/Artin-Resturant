@@ -1,4 +1,4 @@
-/* Pure form validation and menu filtering helpers */
+/* Pure form validation, menu filtering, and meal total helpers */
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function validateReservation(d, today = new Date().toISOString().slice(0, 10)) {
@@ -22,4 +22,13 @@ export function validateContact(d) {
   return { valid: !errors.length, errors };
 }
 
-export const countMatchingDishes = (items, vegOnly) => (vegOnly ? items.filter((i) => i.vegetarian) : items).length;
+export const matchesDish = (dish, vegOnly, query = '') =>
+  (!vegOnly || dish.vegetarian) && (!query.trim() || dish.text.toLowerCase().includes(query.trim().toLowerCase()));
+
+export const countMatchingDishes = (items, vegOnly, query = '') =>
+  items.filter((i) => matchesDish({ vegetarian: i.vegetarian, text: i.text || '' }, vegOnly, query)).length;
+
+export const calculateMealTotal = (prices) => ({
+  count: prices.length,
+  total: prices.reduce((sum, p) => sum + Number(p || 0), 0),
+});

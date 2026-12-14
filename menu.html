@@ -18,6 +18,7 @@
           <a href="contact.html">Contact</a>
           <a href="reservations.html" class="btn btn-primary nav-cta">Book a Table</a>
         </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to dark theme">Dark</button>
         <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation menu"><span></span><span></span><span></span></button>
       </div>
     </header>
@@ -40,19 +41,26 @@
           <input type="radio" name="menu-tab" id="tab-drinks" />
 
           <div class="menu-controls">
-            <div class="tab-labels" role="tablist" aria-label="Menu categories">
+            <div class="tab-labels" role="group" aria-label="Menu categories">
               <label for="tab-starters">Starters</label>
               <label for="tab-mains">Mains</label>
               <label for="tab-desserts">Desserts</label>
               <label for="tab-drinks">Tea &amp; Drinks</label>
             </div>
             <div class="actions">
+              <input type="search" id="menu-search" class="menu-search" placeholder="Search dishes (e.g. dolma, tea, lamb)..." aria-label="Search Kurdish menu" />
               <label class="filter-check"><input type="checkbox" id="veg-only" /><span>Vegetarian only</span></label>
               <button type="button" id="print-menu-btn" class="btn btn-outline">Print Menu</button>
             </div>
           </div>
 
-          <p id="menu-status" class="menu-status" aria-live="polite">Showing all 20 Kurdish dishes.</p>
+          <div class="menu-bar">
+            <p id="menu-status" class="menu-status" aria-live="polite">Showing all 20 Kurdish dishes.</p>
+            <div class="meal-bar" aria-live="polite">
+              <span id="meal-total">Click + Add on dishes to estimate your meal total.</span>
+              <button type="button" id="clear-meal" class="btn btn-outline is-hidden">Clear</button>
+            </div>
+          </div>
 
           <div class="tab-panels">
             <div class="tab-panel" id="panel-starters">
