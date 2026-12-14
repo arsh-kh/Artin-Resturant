@@ -4,13 +4,20 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Our Story — Artin Kurdish Kitchen</title>
-    <meta name="description" content="Learn about Artin Kurdish Kitchen's family recipes, tandoor hearth, mountain ingredients, and guest FAQ." />
-    <link rel="stylesheet" href="/src/style.css" />
+    <meta
+      name="description"
+      content="Learn about Artin Kurdish Kitchen's family recipes, tandoor hearth, mountain ingredients, and guest FAQ."
+    />
+    <link rel="icon" type="image/svg+xml" href="src/assets/favicon.svg" />
+    <link rel="stylesheet" href="src/style.css" />
   </head>
+
   <body>
+    <!-- Shared Header & Navigation -->
     <header class="site-header">
       <div class="container header-inner">
         <a href="index.html" class="brand">Artin</a>
+
         <nav id="primary-nav" class="site-nav" aria-label="Main navigation">
           <a href="home.html">Home</a>
           <a href="menu.html">Menu</a>
@@ -18,65 +25,179 @@
           <a href="contact.html">Contact</a>
           <a href="reservations.html" class="btn btn-primary nav-cta">Book a Table</a>
         </nav>
-        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to dark theme">Dark</button>
-        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation menu"><span></span><span></span><span></span></button>
+
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle"
+          aria-label="Switch to dark theme"
+        >
+          Dark
+        </button>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Open navigation menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
       </div>
     </header>
 
     <main>
+      <!-- Page Banner -->
       <section class="dark page-hero fade-up">
         <div class="container">
           <p class="eyebrow">Since 2019 · Artin</p>
           <h1>From highland family kitchens to a neighborhood table.</h1>
-          <p class="lead">At Artin, we bring together the warmth of home-cooked Kurdish pots, fresh tandoor bread, and the aroma of oak charcoal.</p>
+          <p class="lead">
+            At Artin, we bring together the warmth of home-cooked Kurdish pots, fresh tandoor bread, and the aroma of oak charcoal.
+          </p>
         </div>
       </section>
 
+      <!-- Kitchen Story -->
       <section class="section">
         <div class="container grid-2 split-grid">
           <div>
             <h2>Honest Kurdish cooking, rolled and baked by hand.</h2>
-            <p>Our kitchen begins before sunrise: shaping thin dough for the clay hearth, hollowing onions and sweet peppers for our daily pots of dolma, and simmering red lentils with toasted cumin and mountain herbs.</p>
-            <p>We source crimson sumac, wildflower honey, green cardamom, and roasted qezwan beans from small family producers so every plate tastes like a warm family gathering at home.</p>
+            <p>
+              Our kitchen begins before sunrise: shaping thin dough for the clay hearth, hollowing onions and sweet peppers for our daily pots of dolma, and simmering red lentils with toasted cumin and mountain herbs.
+            </p>
+            <p>
+              We source crimson sumac, wildflower honey, green cardamom, and roasted qezwan beans from small family producers so every plate tastes like a warm family gathering at home.
+            </p>
           </div>
-          <figure class="media"><img src="/src/assets/images/kitchen_wood_oven_1797264357566.jpg" alt="Sunlit stone dining room at Artin looking toward the open hearth and cooks preparing fresh dishes" /></figure>
+
+          <figure class="media">
+            <img
+              src="src/assets/images/kurdish-kitchen.jpg"
+              alt="Warm Kurdish open kitchen at Artin with glowing clay tandoor oven, fresh blistered nan bread, copper pots, herbs, and sunlit oak tables"
+            />
+          </figure>
         </div>
       </section>
 
+      <!-- Three Kitchen Principles -->
       <section class="section tinted">
         <div class="container">
-          <div class="section-head"><div><p class="eyebrow">How We Cook</p><h2>Three kitchen principles</h2></div></div>
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">How We Cook</p>
+              <h2>Three kitchen principles</h2>
+            </div>
+          </div>
+
           <div class="grid-3">
-            <article class="card card-body"><p class="meta">01</p><h3>Hand-Rolled Daily</h3><p class="muted">Every vine leaf, stuffed onion, and crispy rice kubba is shaped by hand each morning—never frozen or rushed.</p></article>
-            <article class="card card-body"><p class="meta">02</p><h3>Oak Coals &amp; Tandoor</h3><p class="muted">Our nan bread is baked to order against hot clay walls while lamb kebabs grill over glowing seasoned oak charcoal.</p></article>
-            <article class="card card-body"><p class="meta">03</p><h3>Warm Mîwandarî</h3><p class="muted">In Kurdish tradition, every guest is honored with fresh herbs, warm bread, and a steaming glass of cardamom tea.</p></article>
+            <article class="card card-body">
+              <p class="meta">01</p>
+              <h3>Hand-Rolled Daily</h3>
+              <p class="muted">
+                Every vine leaf, stuffed onion, and crispy rice kubba is shaped by hand each morning—never frozen or rushed.
+              </p>
+            </article>
+
+            <article class="card card-body">
+              <p class="meta">02</p>
+              <h3>Oak Coals &amp; Tandoor</h3>
+              <p class="muted">
+                Our nan bread is baked to order against hot clay walls while lamb kebabs grill over glowing seasoned oak charcoal.
+              </p>
+            </article>
+
+            <article class="card card-body">
+              <p class="meta">03</p>
+              <h3>Warm Mîwandarî</h3>
+              <p class="muted">
+                In Kurdish tradition, every guest is honored with fresh herbs, warm bread, and a steaming glass of cardamom tea.
+              </p>
+            </article>
           </div>
         </div>
       </section>
 
+      <!-- Frequently Asked Questions (Pure HTML <details> Accordion) -->
       <section class="section">
         <div class="container narrow">
           <p class="eyebrow">Good to Know</p>
           <h2>Frequently Asked Questions</h2>
+
           <!-- Pure HTML & CSS Accordion (zero JavaScript) -->
           <div class="stack faq-list">
-            <details open><summary>Is all meat served at Artin halal?</summary><p>Yes. Every lamb and chicken dish on our menu—including our charcoal kebabs, tashrîb, biryani, and meat dolma—is 100% certified halal and prepared fresh daily.</p></details>
-            <details><summary>Do you have vegetarian and vegan Kurdish dishes?</summary><p>Yes. More than half our menu is naturally vegetarian, including Yapraxî Zêt (vegetarian vine leaves), Shorbey Nîsk (red lentil soup), Bamyê, Fasolya, and fresh tandoor breads. Use the Vegetarian filter on our Menu page to view them.</p></details>
-            <details><summary>Can we order a shared Dolma pot for a family table?</summary><p>We prepare full family-style pots of Kurdish Dolma and Biryani for groups of 6 to 12 guests. Reserve at least 24 hours ahead and leave a note on the Reservations page.</p></details>
-            <details><summary>What is Qehwey Qezwan?</summary><p>Qehwey Qezwan is a beloved traditional Kurdish coffee made from roasted wild terebinth (pistachio-family) berries. It is naturally caffeine-free, rich, and smoothly nutty.</p></details>
+            <details open>
+              <summary>Is all meat served at Artin halal?</summary>
+              <p>
+                Yes. Every lamb and chicken dish on our menu—including our charcoal kebabs, tashrîb, biryani, and meat dolma—is 100% certified halal and prepared fresh daily.
+              </p>
+            </details>
+
+            <details>
+              <summary>Do you have vegetarian and vegan Kurdish dishes?</summary>
+              <p>
+                Yes. More than half our menu is naturally vegetarian, including Yapraxî Zêt (vegetarian vine leaves), Shorbey Nîsk (red lentil soup), Bamyê, Fasolya, and fresh tandoor breads. Use the Vegetarian filter on our Menu page to view them.
+              </p>
+            </details>
+
+            <details>
+              <summary>Can we order a shared Dolma pot for a family table?</summary>
+              <p>
+                We prepare full family-style pots of Kurdish Dolma and Biryani for groups of 6 to 12 guests. Reserve at least 24 hours ahead and leave a note on the Reservations page.
+              </p>
+            </details>
+
+            <details>
+              <summary>What is Qehwey Qezwan?</summary>
+              <p>
+                Qehwey Qezwan is a beloved traditional Kurdish coffee made from roasted wild terebinth (pistachio-family) berries. It is naturally caffeine-free, rich, and smoothly nutty.
+              </p>
+            </details>
           </div>
         </div>
       </section>
     </main>
 
+    <!-- Shared Footer -->
     <footer class="site-footer">
       <div class="container footer-grid">
-        <div><a href="index.html" class="brand">Artin</a><p>Traditional Kurdish kitchen, tandoor hearth, and neighborhood dining room.</p></div>
-        <div><h3>Visit</h3><p>Diwan Mall, Kalar, Sulaymaniyah<br />Sat – Thu · 12:00 – 22:30<br />0770 645 5868</p></div>
-        <div><h3>Pages</h3><div class="footer-links"><a href="index.html">Welcome</a><a href="home.html">Home</a><a href="menu.html">Kurdish Menu</a><a href="about.html">Our Story</a><a href="reservations.html">Reservations</a><a href="contact.html">Contact</a></div></div>
+        <div>
+          <a href="index.html" class="brand">Artin</a>
+          <p>Traditional Kurdish kitchen, tandoor hearth, and neighborhood dining room.</p>
+        </div>
+
+        <div>
+          <h3>Visit</h3>
+          <p>
+            Diwan Mall, Kalar, Sulaymaniyah<br />
+            Sat – Thu · 12:00 – 22:30<br />
+            0770 645 5868
+          </p>
+        </div>
+
+        <div>
+          <h3>Pages</h3>
+          <div class="footer-links">
+            <a href="index.html">Welcome</a>
+            <a href="home.html">Home</a>
+            <a href="menu.html">Kurdish Menu</a>
+            <a href="about.html">Our Story</a>
+            <a href="reservations.html">Reservations</a>
+            <a href="contact.html">Contact</a>
+          </div>
+        </div>
       </div>
-      <div class="container footer-bottom"><p>&copy; 2026 Artin Kurdish Kitchen. All rights reserved.</p><p>Closed Fridays</p></div>
+
+      <div class="container footer-bottom">
+        <p>&copy; 2026 Artin Kurdish Kitchen. All rights reserved.</p>
+        <p>Closed Fridays</p>
+      </div>
     </footer>
-    <script type="module" src="/src/script.js"></script>
+
+    <script src="src/validation.js" defer></script>
+    <script src="src/script.js" defer></script>
   </body>
 </html>

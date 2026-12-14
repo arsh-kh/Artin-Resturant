@@ -4,13 +4,20 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Contact &amp; Hours — Artin Kurdish Kitchen</title>
-    <meta name="description" content="Find Artin Kurdish Kitchen's address, opening hours, phone number, and send a message to our team." />
-    <link rel="stylesheet" href="/src/style.css" />
+    <meta
+      name="description"
+      content="Find Artin Kurdish Kitchen's address, opening hours, phone number, and send a message to our team."
+    />
+    <link rel="icon" type="image/svg+xml" href="src/assets/favicon.svg" />
+    <link rel="stylesheet" href="src/style.css" />
   </head>
+
   <body>
+    <!-- Shared Header & Navigation -->
     <header class="site-header">
       <div class="container header-inner">
         <a href="index.html" class="brand">Artin</a>
+
         <nav id="primary-nav" class="site-nav" aria-label="Main navigation">
           <a href="home.html">Home</a>
           <a href="menu.html">Menu</a>
@@ -18,20 +25,43 @@
           <a href="contact.html" aria-current="page">Contact</a>
           <a href="reservations.html" class="btn btn-primary nav-cta">Book a Table</a>
         </nav>
-        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to dark theme">Dark</button>
-        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation menu"><span></span><span></span><span></span></button>
+
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle"
+          aria-label="Switch to dark theme"
+        >
+          Dark
+        </button>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Open navigation menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
       </div>
     </header>
 
     <main>
+      <!-- Page Banner -->
       <section class="dark page-hero fade-up">
         <div class="container">
           <p class="eyebrow">Hours &amp; Location</p>
           <h1>Visit Artin</h1>
-          <p class="lead">Located inside Diwan Mall in Kalar, Sulaymaniyah, with easy access and convenient on-site parking.</p>
+          <p class="lead">
+            Located inside Diwan Mall in Kalar, Sulaymaniyah, with easy access and convenient on-site parking.
+          </p>
         </div>
       </section>
 
+      <!-- Hours, Address & Contact Form -->
       <section class="section">
         <div class="container form-layout">
           <div class="stack">
@@ -39,29 +69,72 @@
               <h2>Opening Hours</h2>
               <table>
                 <tbody>
-                  <tr><th scope="row">Saturday – Thursday</th><td>12:00 – 22:30</td></tr>
-                  <tr><th scope="row">Friday</th><td>Closed</td></tr>
+                  <tr>
+                    <th scope="row">Saturday – Thursday</th>
+                    <td>12:00 – 22:30</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Friday</th>
+                    <td>Closed</td>
+                  </tr>
                 </tbody>
               </table>
             </div>
+
             <div class="card card-body">
               <h2>Address &amp; Direct Line</h2>
               <dl class="stack">
-                <div><dt>Address</dt><dd>Diwan Mall, Kalar, Sulaymaniyah</dd></div>
-                <div><dt>Phone</dt><dd>0770 645 5868</dd></div>
-                <div><dt>Email</dt><dd>hello@artinkitchen.example</dd></div>
-                <div><dt>Parking</dt><dd>Free guest parking available directly at Diwan Mall.</dd></div>
+                <div>
+                  <dt>Address</dt>
+                  <dd>Diwan Mall, Kalar, Sulaymaniyah</dd>
+                </div>
+                <div>
+                  <dt>Phone</dt>
+                  <dd>0770 645 5868</dd>
+                </div>
+                <div>
+                  <dt>Email</dt>
+                  <dd>hello@artinkitchen.example</dd>
+                </div>
+                <div>
+                  <dt>Parking</dt>
+                  <dd>Free guest parking available directly at Diwan Mall.</dd>
+                </div>
               </dl>
             </div>
           </div>
 
           <div class="card card-body">
             <h2>Send a Message</h2>
-            <p class="muted">Questions about family Dolma trays, catering, or allergies? We reply within one business day.</p>
+            <p class="muted">
+              Questions about family Dolma trays, catering, or allergies? We reply within one business day.
+            </p>
+
             <form id="contact-form" class="stack site-form" novalidate>
-              <label>Your Name <input type="text" name="name" placeholder="Full name" autocomplete="name" required /></label>
-              <label>Email Address <input type="email" name="email" placeholder="you@example.com" autocomplete="email" required /></label>
-              <label>Topic
+              <label>
+                Your Name
+                <input
+                  type="text"
+                  name="name"
+                  placeholder="Full name"
+                  autocomplete="name"
+                  required
+                />
+              </label>
+
+              <label>
+                Email Address
+                <input
+                  type="email"
+                  name="email"
+                  placeholder="you@example.com"
+                  autocomplete="email"
+                  required
+                />
+              </label>
+
+              <label>
+                Topic
                 <select name="topic">
                   <option value="General Inquiry">General Inquiry</option>
                   <option value="Family Dolma &amp; Group Trays">Family Dolma &amp; Group Trays</option>
@@ -69,8 +142,19 @@
                   <option value="Feedback">Feedback</option>
                 </select>
               </label>
-              <label>Message <textarea name="message" rows="5" placeholder="How can we help?" required></textarea></label>
+
+              <label>
+                Message
+                <textarea
+                  name="message"
+                  rows="5"
+                  placeholder="How can we help?"
+                  required
+                ></textarea>
+              </label>
+
               <div id="contact-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+
               <button type="submit" class="btn btn-primary">Send Message</button>
             </form>
           </div>
@@ -78,14 +162,43 @@
       </section>
     </main>
 
+    <!-- Shared Footer -->
     <footer class="site-footer">
       <div class="container footer-grid">
-        <div><a href="index.html" class="brand">Artin</a><p>Traditional Kurdish kitchen, tandoor hearth, and neighborhood dining room.</p></div>
-        <div><h3>Visit</h3><p>Diwan Mall, Kalar, Sulaymaniyah<br />Sat – Thu · 12:00 – 22:30<br />0770 645 5868</p></div>
-        <div><h3>Pages</h3><div class="footer-links"><a href="index.html">Welcome</a><a href="home.html">Home</a><a href="menu.html">Kurdish Menu</a><a href="about.html">Our Story</a><a href="reservations.html">Reservations</a><a href="contact.html">Contact</a></div></div>
+        <div>
+          <a href="index.html" class="brand">Artin</a>
+          <p>Traditional Kurdish kitchen, tandoor hearth, and neighborhood dining room.</p>
+        </div>
+
+        <div>
+          <h3>Visit</h3>
+          <p>
+            Diwan Mall, Kalar, Sulaymaniyah<br />
+            Sat – Thu · 12:00 – 22:30<br />
+            0770 645 5868
+          </p>
+        </div>
+
+        <div>
+          <h3>Pages</h3>
+          <div class="footer-links">
+            <a href="index.html">Welcome</a>
+            <a href="home.html">Home</a>
+            <a href="menu.html">Kurdish Menu</a>
+            <a href="about.html">Our Story</a>
+            <a href="reservations.html">Reservations</a>
+            <a href="contact.html">Contact</a>
+          </div>
+        </div>
       </div>
-      <div class="container footer-bottom"><p>&copy; 2026 Artin Kurdish Kitchen. All rights reserved.</p><p>Closed Fridays</p></div>
+
+      <div class="container footer-bottom">
+        <p>&copy; 2026 Artin Kurdish Kitchen. All rights reserved.</p>
+        <p>Closed Fridays</p>
+      </div>
     </footer>
-    <script type="module" src="/src/script.js"></script>
+
+    <script src="src/validation.js" defer></script>
+    <script src="src/script.js" defer></script>
   </body>
 </html>

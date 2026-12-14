@@ -4,13 +4,20 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Kurdish Menu — Artin Kurdish Kitchen</title>
-    <meta name="description" content="Explore Artin's authentic Kurdish menu: tandoor nan, yaprax dolma, biryani Kurdi, charcoal kebab, baklava, and cardamom tea." />
-    <link rel="stylesheet" href="/src/style.css" />
+    <meta
+      name="description"
+      content="Explore Artin's authentic Kurdish menu: tandoor nan, yaprax dolma, biryani Kurdi, charcoal kebab, baklava, and cardamom tea."
+    />
+    <link rel="icon" type="image/svg+xml" href="src/assets/favicon.svg" />
+    <link rel="stylesheet" href="src/style.css" />
   </head>
+
   <body>
+    <!-- Shared Header & Navigation -->
     <header class="site-header">
       <div class="container header-inner">
         <a href="index.html" class="brand">Artin</a>
+
         <nav id="primary-nav" class="site-nav" aria-label="Main navigation">
           <a href="home.html">Home</a>
           <a href="menu.html" aria-current="page">Menu</a>
@@ -18,28 +25,52 @@
           <a href="contact.html">Contact</a>
           <a href="reservations.html" class="btn btn-primary nav-cta">Book a Table</a>
         </nav>
-        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to dark theme">Dark</button>
-        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation menu"><span></span><span></span><span></span></button>
+
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle"
+          aria-label="Switch to dark theme"
+        >
+          Dark
+        </button>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Open navigation menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
       </div>
     </header>
 
     <main>
+      <!-- Page Banner -->
       <section class="dark page-hero fade-up">
         <div class="container">
           <p class="eyebrow">Fresh Daily · 100% Halal</p>
           <h1>Kurdish Menu</h1>
-          <p class="lead">Cooked from scratch each morning with mountain herbs, warm tandoor nan, hand-rolled dolma, and oak-charcoal grill plates. Select a section below to browse.</p>
+          <p class="lead">
+            Cooked from scratch each morning with mountain herbs, warm tandoor nan, hand-rolled dolma, and oak-charcoal grill plates. Select a section below to browse.
+          </p>
         </div>
       </section>
 
+      <!-- Interactive Menu Section -->
       <section class="section">
         <div class="container tabs">
-          <!-- Pure CSS interactive tabs using :checked (zero JavaScript) -->
+          <!-- Pure CSS interactive tabs powered by radio :checked state -->
           <input type="radio" name="menu-tab" id="tab-starters" checked />
           <input type="radio" name="menu-tab" id="tab-mains" />
           <input type="radio" name="menu-tab" id="tab-desserts" />
           <input type="radio" name="menu-tab" id="tab-drinks" />
 
+          <!-- Category Tabs, Search, Filter & Print Controls -->
           <div class="menu-controls">
             <div class="tab-labels" role="group" aria-label="Menu categories">
               <label for="tab-starters">Starters</label>
@@ -47,92 +78,383 @@
               <label for="tab-desserts">Desserts</label>
               <label for="tab-drinks">Tea &amp; Drinks</label>
             </div>
+
             <div class="actions">
-              <input type="search" id="menu-search" class="menu-search" placeholder="Search dishes (e.g. dolma, tea, lamb)..." aria-label="Search Kurdish menu" />
-              <label class="filter-check"><input type="checkbox" id="veg-only" /><span>Vegetarian only</span></label>
-              <button type="button" id="print-menu-btn" class="btn btn-outline">Print Menu</button>
+              <label for="menu-search" class="sr-only">Search Kurdish menu</label>
+              <input
+                type="search"
+                id="menu-search"
+                class="menu-search"
+                placeholder="Search dishes (e.g. dolma, tea, lamb)..."
+              />
+              <label class="filter-check">
+                <input type="checkbox" id="veg-only" />
+                <span>Vegetarian only</span>
+              </label>
+              <button type="button" id="print-menu-btn" class="btn btn-outline">
+                Print Menu
+              </button>
             </div>
           </div>
 
+          <!-- Dish Count Status & Interactive Order Cart -->
           <div class="menu-bar">
-            <p id="menu-status" class="menu-status" aria-live="polite">Showing all 20 Kurdish dishes.</p>
-            <div class="meal-bar" aria-live="polite">
-              <span id="meal-total">Click + Add on dishes to estimate your meal total.</span>
-              <button type="button" id="clear-meal" class="btn btn-outline is-hidden">Clear</button>
-            </div>
+            <p id="menu-status" class="menu-status" aria-live="polite">
+              Showing all 20 Kurdish dishes.
+            </p>
           </div>
 
+          <aside class="cart-summary" aria-label="Order cart summary">
+            <div class="cart-header" aria-live="polite">
+              <span id="cart-total">
+                Click + Add on dishes to build your order and calculate the total.
+              </span>
+              <button type="button" id="clear-cart" class="btn btn-outline is-hidden">
+                Clear Cart
+              </button>
+            </div>
+            <ul id="cart-items" class="cart-items is-hidden"></ul>
+          </aside>
+
+          <!-- Menu Category Panels -->
           <div class="tab-panels">
+            <p id="menu-empty" class="menu-empty is-hidden" role="status">
+              No Kurdish dishes match your search. Try another keyword or turn off the vegetarian filter.
+            </p>
+            <!-- Panel 1: Starters -->
             <div class="tab-panel" id="panel-starters">
               <h2>Starters, Soups &amp; Tandoor Breads</h2>
+
               <div class="grid-2">
-                <article class="menu-item" data-veg><div class="menu-row"><h3>Nanî Tîrî &amp; Village Herbs</h3><span class="price">$8</span></div><p>Freshly baked blistered tandoor bread served with crisp radish, green onion, mint, and whipped village yogurt.</p><small>Vegetarian · Tandoor Hearth</small></article>
-                <article class="menu-item" data-veg><div class="menu-row"><h3>Shorbey Nîsk (Red Lentil Soup)</h3><span class="price">$9</span></div><p>Slow-simmered golden red lentils seasoned with toasted cumin, turmeric, sautéed onion, and fresh lemon.</p><small>Vegetarian · Vegan · Gluten-Free</small></article>
-                <article class="menu-item"><div class="menu-row"><h3>Kubey Brinj (Crispy Rice Kubba)</h3><span class="price">$13</span></div><p>Golden crispy turmeric-rice shells stuffed with spiced minced lamb, toasted walnuts, parsley, and barberries.</p><small>Crispy Starter · Gluten-Free</small></article>
-                <article class="menu-item" data-veg><div class="menu-row"><h3>Yapraxî Zêt (Vegetarian Vine Leaves)</h3><span class="price">$12</span></div><p>Tender grape leaves hand-rolled with herbed rice, tomato, fresh dill, olive oil, and sour pomegranate molasses.</p><small>Vegetarian · Vegan</small></article>
-                <article class="menu-item" data-veg><div class="menu-row"><h3>Mast u Xiyar</h3><span class="price">$8</span></div><p>Thick strained Kurdish yogurt mixed with finely diced cucumber, mountain dried mint, and crimson sumac.</p><small>Vegetarian · Gluten-Free</small></article>
-                <article class="menu-item" data-veg><div class="menu-row"><h3>Sajî Rûnî Kurdî &amp; Honey</h3><span class="price">$11</span></div><p>Warm griddled flatbread brushed with clarified village butter and served with mountain wildflower honey and white cheese.</p><small>Vegetarian · Highland Classic</small></article>
+                <article class="menu-item" data-veg>
+                  <div class="menu-row">
+                    <h3>Nanî Tîrî &amp; Village Herbs</h3>
+                    <span class="price">$8</span>
+                  </div>
+                  <p>
+                    Freshly baked blistered tandoor bread served with crisp radish, green onion, mint, and whipped village yogurt.
+                  </p>
+                  <small>Vegetarian · Tandoor Hearth</small>
+                </article>
+
+                <article class="menu-item" data-veg>
+                  <div class="menu-row">
+                    <h3>Shorbey Nîsk (Red Lentil Soup)</h3>
+                    <span class="price">$9</span>
+                  </div>
+                  <p>
+                    Slow-simmered golden red lentils seasoned with toasted cumin, turmeric, sautéed onion, and fresh lemon.
+                  </p>
+                  <small>Vegetarian · Vegan · Gluten-Free</small>
+                </article>
+
+                <article class="menu-item">
+                  <div class="menu-row">
+                    <h3>Kubey Brinj (Crispy Rice Kubba)</h3>
+                    <span class="price">$13</span>
+                  </div>
+                  <p>
+                    Golden crispy turmeric-rice shells stuffed with spiced minced lamb, toasted walnuts, parsley, and barberries.
+                  </p>
+                  <small>Crispy Starter · Gluten-Free</small>
+                </article>
+
+                <article class="menu-item" data-veg>
+                  <div class="menu-row">
+                    <h3>Yapraxî Zêt (Vegetarian Vine Leaves)</h3>
+                    <span class="price">$12</span>
+                  </div>
+                  <p>
+                    Tender grape leaves hand-rolled with herbed rice, tomato, fresh dill, olive oil, and sour pomegranate molasses.
+                  </p>
+                  <small>Vegetarian · Vegan</small>
+                </article>
+
+                <article class="menu-item" data-veg>
+                  <div class="menu-row">
+                    <h3>Mast u Xiyar</h3>
+                    <span class="price">$8</span>
+                  </div>
+                  <p>
+                    Thick strained Kurdish yogurt mixed with finely diced cucumber, mountain dried mint, and crimson sumac.
+                  </p>
+                  <small>Vegetarian · Gluten-Free</small>
+                </article>
+
+                <article class="menu-item" data-veg>
+                  <div class="menu-row">
+                    <h3>Sajî Rûnî Kurdî &amp; Honey</h3>
+                    <span class="price">$11</span>
+                  </div>
+                  <p>
+                    Warm griddled flatbread brushed with clarified village butter and served with mountain wildflower honey and white cheese.
+                  </p>
+                  <small>Vegetarian · Highland Classic</small>
+                </article>
               </div>
             </div>
 
+            <!-- Panel 2: Mains -->
             <div class="tab-panel" id="panel-mains">
               <h2>Traditional Kurdish Plates &amp; Charcoal Grill</h2>
+
               <div class="grid-2">
-                <article class="menu-item"><div class="menu-row"><h3>Kurdish Dolma (Yaprax)</h3><span class="price">$18</span></div><p>Our signature pot of stuffed grape leaves, sweet peppers, onions, and courgettes layered over lamb ribs with sumac and pomegranate.</p><small>House Specialty · Gluten-Free</small></article>
-                <article class="menu-item"><div class="menu-row"><h3>Biryani Kurdî</h3><span class="price">$21</span></div><p>Fragrant saffron basmati rice tossed with toasted vermicelli, roasted almonds, golden raisins, peas, and spiced roasted chicken.</p><small>Slow-Spiced · Traditional</small></article>
-                <article class="menu-item"><div class="menu-row"><h3>Kebabî Kurdî (Charcoal Lamb Kebab)</h3><span class="price">$23</span></div><p>Hand-minced lamb skewers grilled over oak charcoal with blistered tomatoes, green peppers, sumac onion, and warm nan.</p><small>Charcoal Grill · Halal</small></article>
-                <article class="menu-item"><div class="menu-row"><h3>Tashrîbî Goşt (Braised Lamb over Bread)</h3><span class="price">$24</span></div><p>Slow-braised lamb shank simmered with dried lime, chickpeas, and saffron broth poured warm over hand-torn tandoor nan.</p><small>Slow-Cooked · Comfort Dish</small></article>
-                <article class="menu-item" data-veg><div class="menu-row"><h3>Bamyê u Brinj (Okra Stew &amp; Rice)</h3><span class="price">$17</span></div><p>Tender baby okra simmered in garlic-tomato broth with tangy sour plum, served alongside fluffy steamed Kurdish rice.</p><small>Vegetarian · Vegan · Gluten-Free</small></article>
-                <article class="menu-item" data-veg><div class="menu-row"><h3>Fasolya u Brinj (White Bean Stew)</h3><span class="price">$16</span></div><p>Home-style slow-simmered white beans in rich tomato sauce served over fragrant long-grain rice with crisp pickles.</p><small>Vegetarian · Vegan · Gluten-Free</small></article>
+                <article class="menu-item">
+                  <div class="menu-row">
+                    <h3>Kurdish Dolma (Yaprax)</h3>
+                    <span class="price">$18</span>
+                  </div>
+                  <p>
+                    Our signature pot of stuffed grape leaves, sweet peppers, onions, and courgettes layered over lamb ribs with sumac and pomegranate.
+                  </p>
+                  <small>House Specialty · Gluten-Free</small>
+                </article>
+
+                <article class="menu-item">
+                  <div class="menu-row">
+                    <h3>Biryani Kurdî</h3>
+                    <span class="price">$21</span>
+                  </div>
+                  <p>
+                    Fragrant saffron basmati rice tossed with toasted vermicelli, roasted almonds, golden raisins, peas, and spiced roasted chicken.
+                  </p>
+                  <small>Slow-Spiced · Traditional</small>
+                </article>
+
+                <article class="menu-item">
+                  <div class="menu-row">
+                    <h3>Kebabî Kurdî (Charcoal Lamb Kebab)</h3>
+                    <span class="price">$23</span>
+                  </div>
+                  <p>
+                    Hand-minced lamb skewers grilled over oak charcoal with blistered tomatoes, green peppers, sumac onion, and warm nan.
+                  </p>
+                  <small>Charcoal Grill · Halal</small>
+                </article>
+
+                <article class="menu-item">
+                  <div class="menu-row">
+                    <h3>Tashrîbî Goşt (Braised Lamb over Bread)</h3>
+                    <span class="price">$24</span>
+                  </div>
+                  <p>
+                    Slow-braised lamb shank simmered with dried lime, chickpeas, and saffron broth poured warm over hand-torn tandoor nan.
+                  </p>
+                  <small>Slow-Cooked · Comfort Dish</small>
+                </article>
+
+                <article class="menu-item" data-veg>
+                  <div class="menu-row">
+                    <h3>Bamyê u Brinj (Okra Stew &amp; Rice)</h3>
+                    <span class="price">$17</span>
+                  </div>
+                  <p>
+                    Tender baby okra simmered in garlic-tomato broth with tangy sour plum, served alongside fluffy steamed Kurdish rice.
+                  </p>
+                  <small>Vegetarian · Vegan · Gluten-Free</small>
+                </article>
+
+                <article class="menu-item" data-veg>
+                  <div class="menu-row">
+                    <h3>Fasolya u Brinj (White Bean Stew)</h3>
+                    <span class="price">$16</span>
+                  </div>
+                  <p>
+                    Home-style slow-simmered white beans in rich tomato sauce served over fragrant long-grain rice with crisp pickles.
+                  </p>
+                  <small>Vegetarian · Vegan · Gluten-Free</small>
+                </article>
               </div>
             </div>
 
+            <!-- Panel 3: Desserts -->
             <div class="tab-panel" id="panel-desserts">
               <h2>Kurdish Pastries &amp; Sweets</h2>
+
               <div class="grid-2">
-                <article class="menu-item" data-veg><div class="menu-row"><h3>Baqlawa (Walnut &amp; Pistachio)</h3><span class="price">$10</span></div><p>Crisp hand-rolled phyllo layers filled with toasted mountain walnuts and green pistachios, lightly glazed in blossom syrup.</p><small>Vegetarian · Baked Daily</small></article>
-                <article class="menu-item" data-veg><div class="menu-row"><h3>Kullêre be Xurma (Date Pastries)</h3><span class="price">$8</span></div><p>Soft golden hearth-baked pastries filled with spiced cardamom date paste and toasted sesame seeds.</p><small>Vegetarian · House Favorite</small></article>
-                <article class="menu-item" data-veg><div class="menu-row"><h3>Brînc be Şîr (Cardamom Rice Pudding)</h3><span class="price">$8</span></div><p>Silky slow-cooked rice pudding perfumed with crushed green cardamom, rosewater, and chopped pistachios.</p><small>Vegetarian · Gluten-Free</small></article>
-                <article class="menu-item" data-veg><div class="menu-row"><h3>Zulubya u Bamiya</h3><span class="price">$9</span></div><p>Warm crisp saffron-scented dough bites dipped in light lemon honey syrup and served fresh from the kitchen.</p><small>Vegetarian · Traditional Sweet</small></article>
+                <article class="menu-item" data-veg>
+                  <div class="menu-row">
+                    <h3>Baqlawa (Walnut &amp; Pistachio)</h3>
+                    <span class="price">$10</span>
+                  </div>
+                  <p>
+                    Crisp hand-rolled phyllo layers filled with toasted mountain walnuts and green pistachios, lightly glazed in blossom syrup.
+                  </p>
+                  <small>Vegetarian · Baked Daily</small>
+                </article>
+
+                <article class="menu-item" data-veg>
+                  <div class="menu-row">
+                    <h3>Kullêre be Xurma (Date Pastries)</h3>
+                    <span class="price">$8</span>
+                  </div>
+                  <p>
+                    Soft golden hearth-baked pastries filled with spiced cardamom date paste and toasted sesame seeds.
+                  </p>
+                  <small>Vegetarian · House Favorite</small>
+                </article>
+
+                <article class="menu-item" data-veg>
+                  <div class="menu-row">
+                    <h3>Brînc be Şîr (Cardamom Rice Pudding)</h3>
+                    <span class="price">$8</span>
+                  </div>
+                  <p>
+                    Silky slow-cooked rice pudding perfumed with crushed green cardamom, rosewater, and chopped pistachios.
+                  </p>
+                  <small>Vegetarian · Gluten-Free</small>
+                </article>
+
+                <article class="menu-item" data-veg>
+                  <div class="menu-row">
+                    <h3>Zulubya u Bamiya</h3>
+                    <span class="price">$9</span>
+                  </div>
+                  <p>
+                    Warm crisp saffron-scented dough bites dipped in light lemon honey syrup and served fresh from the kitchen.
+                  </p>
+                  <small>Vegetarian · Traditional Sweet</small>
+                </article>
               </div>
             </div>
 
+            <!-- Panel 4: Tea & Drinks -->
             <div class="tab-panel" id="panel-drinks">
               <h2>Kurdish Tea, Coffee &amp; Cold Drinks</h2>
+
               <div class="grid-2">
-                <article class="menu-item" data-veg><div class="menu-row"><h3>Çayî Kurdî (Cardamom Black Tea)</h3><span class="price">$4</span></div><p>Ruby-dark loose-leaf black tea brewed slow with crushed green cardamom pods, served piping hot in a curved istikan glass.</p><small>Hot · Signature Tea</small></article>
-                <article class="menu-item" data-veg><div class="menu-row"><h3>Mastaw (Chilled Mint Yogurt Drink)</h3><span class="price">$5</span></div><p>Whipped village yogurt blended cold with spring water, sea salt, and crushed mountain dried mint.</p><small>Cold · Traditional</small></article>
-                <article class="menu-item" data-veg><div class="menu-row"><h3>Qehwey Qezwan (Kurdish Pistachio Coffee)</h3><span class="price">$6</span></div><p>Naturally caffeine-free wild terebinth (qezwan) coffee brewed velvety and smooth with a warm roasted-nut aroma.</p><small>Hot · Caffeine-Free</small></article>
-                <article class="menu-item" data-veg><div class="menu-row"><h3>Şerbetî Hinar (Fresh Pomegranate)</h3><span class="price">$6</span></div><p>Freshly pressed ruby pomegranates poured over chilled ice with a sprig of garden mint.</p><small>Cold · Seasonal</small></article>
+                <article class="menu-item" data-veg>
+                  <div class="menu-row">
+                    <h3>Çayî Kurdî (Cardamom Black Tea)</h3>
+                    <span class="price">$4</span>
+                  </div>
+                  <p>
+                    Ruby-dark loose-leaf black tea brewed slow with crushed green cardamom pods, served piping hot in a curved istikan glass.
+                  </p>
+                  <small>Hot · Signature Tea</small>
+                </article>
+
+                <article class="menu-item" data-veg>
+                  <div class="menu-row">
+                    <h3>Mastaw (Chilled Mint Yogurt Drink)</h3>
+                    <span class="price">$5</span>
+                  </div>
+                  <p>
+                    Whipped village yogurt blended cold with spring water, sea salt, and crushed mountain dried mint.
+                  </p>
+                  <small>Cold · Traditional</small>
+                </article>
+
+                <article class="menu-item" data-veg>
+                  <div class="menu-row">
+                    <h3>Qehwey Qezwan (Kurdish Pistachio Coffee)</h3>
+                    <span class="price">$6</span>
+                  </div>
+                  <p>
+                    Naturally caffeine-free wild terebinth (qezwan) coffee brewed velvety and smooth with a warm roasted-nut aroma.
+                  </p>
+                  <small>Hot · Caffeine-Free</small>
+                </article>
+
+                <article class="menu-item" data-veg>
+                  <div class="menu-row">
+                    <h3>Şerbetî Hinar (Fresh Pomegranate)</h3>
+                    <span class="price">$6</span>
+                  </div>
+                  <p>
+                    Freshly pressed ruby pomegranates poured over chilled ice with a sprig of garden mint.
+                  </p>
+                  <small>Cold · Seasonal</small>
+                </article>
               </div>
             </div>
           </div>
         </div>
       </section>
 
+      <!-- Photo Highlights -->
       <section class="section tinted">
         <div class="container">
           <div class="section-head">
-            <div><p class="eyebrow">Table Highlights</p><h2>Fresh from our Kurdish kitchen</h2></div>
+            <div>
+              <p class="eyebrow">Table Highlights</p>
+              <h2>Fresh from our Kurdish kitchen</h2>
+            </div>
             <a href="reservations.html" class="btn btn-primary">Book a Table</a>
           </div>
+
           <div class="grid-3">
-            <figure class="card"><div class="media"><img src="/src/assets/images/kurdish_dolma_platter_1797265098215.jpg" alt="Kurdish Dolma platter with rolled vine leaves, stuffed onions, and pomegranate seeds" /></div><figcaption>Kurdish Dolma (Yaprax) · $18</figcaption></figure>
-            <figure class="card"><div class="media"><img src="/src/assets/images/kurdish_biryani_dish_1797265098655.jpg" alt="Biryani Kurdi with golden saffron rice, toasted almonds, raisins, and spiced chicken" /></div><figcaption>Biryani Kurdî · $21</figcaption></figure>
-            <figure class="card"><div class="media"><img src="/src/assets/images/kurdish_kebab_platter_1797265099252.jpg" alt="Kebab Kurdi lamb skewers served over warm tandoor nan with sumac onions and charred tomatoes" /></div><figcaption>Kebabî Kurdî · $23</figcaption></figure>
+            <figure class="card">
+              <div class="media">
+                <img
+                  src="src/assets/images/kurdish-dolma.jpg"
+                  alt="Kurdish Dolma platter with rolled vine leaves, stuffed onions, and pomegranate seeds"
+                />
+              </div>
+              <figcaption>Kurdish Dolma (Yaprax) · $18</figcaption>
+            </figure>
+
+            <figure class="card">
+              <div class="media">
+                <img
+                  src="src/assets/images/kurdish-biryani.jpg"
+                  alt="Biryani Kurdi with golden saffron rice, toasted almonds, raisins, and spiced chicken"
+                />
+              </div>
+              <figcaption>Biryani Kurdî · $21</figcaption>
+            </figure>
+
+            <figure class="card">
+              <div class="media">
+                <img
+                  src="src/assets/images/kurdish-kebab.jpg"
+                  alt="Kebab Kurdi lamb skewers served over warm tandoor nan with sumac onions and charred tomatoes"
+                />
+              </div>
+              <figcaption>Kebabî Kurdî · $23</figcaption>
+            </figure>
           </div>
         </div>
       </section>
     </main>
 
+    <!-- Shared Footer -->
     <footer class="site-footer">
       <div class="container footer-grid">
-        <div><a href="index.html" class="brand">Artin</a><p>Traditional Kurdish kitchen, tandoor hearth, and neighborhood dining room.</p></div>
-        <div><h3>Visit</h3><p>Diwan Mall, Kalar, Sulaymaniyah<br />Sat – Thu · 12:00 – 22:30<br />0770 645 5868</p></div>
-        <div><h3>Pages</h3><div class="footer-links"><a href="index.html">Welcome</a><a href="home.html">Home</a><a href="menu.html">Kurdish Menu</a><a href="about.html">Our Story</a><a href="reservations.html">Reservations</a><a href="contact.html">Contact</a></div></div>
+        <div>
+          <a href="index.html" class="brand">Artin</a>
+          <p>Traditional Kurdish kitchen, tandoor hearth, and neighborhood dining room.</p>
+        </div>
+
+        <div>
+          <h3>Visit</h3>
+          <p>
+            Diwan Mall, Kalar, Sulaymaniyah<br />
+            Sat – Thu · 12:00 – 22:30<br />
+            0770 645 5868
+          </p>
+        </div>
+
+        <div>
+          <h3>Pages</h3>
+          <div class="footer-links">
+            <a href="index.html">Welcome</a>
+            <a href="home.html">Home</a>
+            <a href="menu.html">Kurdish Menu</a>
+            <a href="about.html">Our Story</a>
+            <a href="reservations.html">Reservations</a>
+            <a href="contact.html">Contact</a>
+          </div>
+        </div>
       </div>
-      <div class="container footer-bottom"><p>&copy; 2026 Artin Kurdish Kitchen. All rights reserved.</p><p>Closed Fridays</p></div>
+
+      <div class="container footer-bottom">
+        <p>&copy; 2026 Artin Kurdish Kitchen. All rights reserved.</p>
+        <p>Closed Fridays</p>
+      </div>
     </footer>
-    <script type="module" src="/src/script.js"></script>
+
+    <script src="src/validation.js" defer></script>
+    <script src="src/script.js" defer></script>
   </body>
 </html>
