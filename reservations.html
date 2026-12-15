@@ -4,7 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Reservations — Artin Kurdish Kitchen</title>
-    <meta name="description" content="Reserve a table at Artin Kurdish Kitchen for lunch, dinner, or family dolma gatherings." />
+    <meta
+      name="description"
+      content="Reserve a table at Artin Kurdish Kitchen for lunch, dinner, or family dolma gatherings."
+    />
     <link rel="icon" type="image/svg+xml" href="src/assets/favicon.svg" />
     <link rel="stylesheet" href="src/style.css" />
   </head>
@@ -21,8 +24,16 @@
           <a href="contact.html">Contact</a>
           <a href="reservations.html" class="btn btn-primary nav-cta" aria-current="page">Book a Table</a>
         </nav>
-        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation menu">
-          <span></span><span></span><span></span>
+        <button
+          type="button"
+          class="menu-toggle"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Open navigation menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
         </button>
       </div>
     </header>
@@ -33,7 +44,10 @@
         <div class="container">
           <p class="eyebrow">Table Bookings</p>
           <h1>Reserve a Table</h1>
-          <p class="lead">Book lunch or dinner up to 30 days ahead. For family Dolma trays or parties larger than 8 guests, please call us at 0770 645 5868.</p>
+          <p class="lead">
+            Book lunch or dinner up to 30 days ahead. For family Dolma trays or parties larger than 8 guests, please
+            call us at 0770 645 5868.
+          </p>
         </div>
       </section>
 
@@ -42,13 +56,33 @@
         <div class="container form-layout">
           <div class="card card-body">
             <h2>Booking Details</h2>
+
             <form id="reservation-form" class="stack site-form" novalidate>
               <div class="grid-2">
-                <label for="res-name">Full Name<input type="text" id="res-name" name="name" placeholder="e.g. Sara Karim" autocomplete="name" required /></label>
-                <label for="res-email">Email Address<input type="email" id="res-email" name="email" placeholder="sara@example.com" autocomplete="email" required /></label>
+                <label for="res-name">
+                  Full Name
+                  <input type="text" id="res-name" name="name" placeholder="e.g. Sara Karim" autocomplete="name" required />
+                </label>
+
+                <label for="res-email">
+                  Email Address
+                  <input
+                    type="email"
+                    id="res-email"
+                    name="email"
+                    placeholder="sara@example.com"
+                    autocomplete="email"
+                    required
+                  />
+                </label>
               </div>
+
               <div class="grid-2">
-                <label for="res-phone">Phone Number<input type="tel" id="res-phone" name="phone" placeholder="0770 123 4567" autocomplete="tel" required /></label>
+                <label for="res-phone">
+                  Phone Number
+                  <input type="tel" id="res-phone" name="phone" placeholder="0770 123 4567" autocomplete="tel" required />
+                </label>
+
                 <label for="res-guests">
                   Number of Guests
                   <select id="res-guests" name="guests" required>
@@ -63,8 +97,13 @@
                   </select>
                 </label>
               </div>
+
               <div class="grid-2">
-                <label for="res-date">Date<input type="date" id="res-date" name="date" required /></label>
+                <label for="res-date">
+                  Date
+                  <input type="date" id="res-date" name="date" required />
+                </label>
+
                 <label for="res-time">
                   Time
                   <select id="res-time" name="time" required>
@@ -78,6 +117,7 @@
                   </select>
                 </label>
               </div>
+
               <label for="res-seating">
                 Seating Preference
                 <select id="res-seating" name="seating">
@@ -86,11 +126,19 @@
                   <option value="Courtyard Patio">Courtyard Patio</option>
                 </select>
               </label>
+
               <label for="res-notes">
                 Dietary Notes or Shared Dish Request (Optional)
-                <textarea id="res-notes" name="notes" rows="3" placeholder="Allergies, family Dolma pot, high chair, or celebration note..."></textarea>
+                <textarea
+                  id="res-notes"
+                  name="notes"
+                  rows="3"
+                  placeholder="Allergies, family Dolma pot, high chair, or celebration note..."
+                ></textarea>
               </label>
+
               <div id="res-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+
               <button type="submit" class="btn btn-primary">Confirm Reservation</button>
             </form>
           </div>
@@ -104,9 +152,12 @@
                 <li>Complimentary Kurdish cardamom tea is served after dinner.</li>
               </ul>
             </div>
+
             <div class="card card-body">
               <h3>Your Saved Reservations</h3>
-              <div id="saved-bookings"><p class="muted">No reservations saved on this browser yet.</p></div>
+              <div id="saved-bookings">
+                <p class="muted">No reservations saved on this browser yet.</p>
+              </div>
             </div>
           </aside>
         </div>
@@ -122,7 +173,11 @@
         </div>
         <div>
           <h3>Visit</h3>
-          <p>Diwan Mall, Kalar, Sulaymaniyah<br />Sat – Thu · 12:00 – 22:30<br />0770 645 5868</p>
+          <p>
+            Diwan Mall, Kalar, Sulaymaniyah<br />
+            Sat – Thu · 12:00 – 22:30<br />
+            0770 645 5868
+          </p>
         </div>
         <div>
           <h3>Pages</h3>
