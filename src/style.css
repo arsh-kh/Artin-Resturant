@@ -1085,7 +1085,7 @@ p {
   font-size: 0.875rem;
 }
 
-/* 9. Keyframe Animation & 3 Responsive Media Queries */
+/* 9. Keyframe Animation & 4 Responsive Media Queries */
 @keyframes fadeUp {
   from {
     opacity: 0;
@@ -1200,16 +1200,28 @@ p {
   }
 }
 
-/* Phones (including 360px viewports) */
-@media (max-width: 480px) {
+/* Phones (all mobile screens up to 640px) */
+@media (max-width: 640px) {
   .grid-2,
-  .grid-3 {
+  .grid-3,
+  .grid-3:not(.info-strip) {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .grid-3:not(.info-strip) > :nth-child(3):last-child {
     grid-column: auto;
     width: 100%;
+  }
+
+  .card .media {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+/* Small phones (including 360px viewports) */
+@media (max-width: 480px) {
+  .card-body {
+    padding: 1.15rem;
   }
 
   .tab-labels {
@@ -1219,6 +1231,7 @@ p {
   }
 
   .tab-panels {
+    padding: 1.25rem;
     outline-offset: -6px;
   }
 }
